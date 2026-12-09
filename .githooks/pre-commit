@@ -1,0 +1,6 @@
+#!/bin/sh
+# 커밋 직전에 개인정보·비밀값을 검사한다(모델 판단 밖, 로컬 1차 방어).
+# 설치: sh scripts/setup-hooks.sh  (git config core.hooksPath .githooks)
+set -eu
+root=$(git rev-parse --show-toplevel)
+exec python3 "$root/scripts/pii_guard.py" staged --repo "$root"

@@ -1,0 +1,5 @@
+#!/bin/sh
+# 커밋 메시지에 값이 섞이는 것을 막는다.
+set -eu
+root=$(git rev-parse --show-toplevel)
+exec python3 "$root/scripts/pii_guard.py" msg "$1"
